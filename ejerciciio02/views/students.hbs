@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{title}}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #333; color: white; padding: 12px 16px; text-align: left; }
+        td { padding: 10px 16px; border-bottom: 1px solid #ddd; }
+        tr:hover { background: #f9f9f9; }
+        .highlight { background: #e6f4ea; font-weight: bold; }
+        .highlight td:last-child { color: #2e7d32; }
+
+        .badge { display: inline-block; background: #2e7d32; color: white;
+                 font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-left: 8px; }
+    </style>
+</head>
+<body>
+    <h1>{{pageTitle}}</h1>
+    <p>Total de estudiantes: <strong>{{totalStudents}}</strong></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Nota</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each students}}
+            {{#if this.approved}}
+                <tr class="highlight">
+                    <td>{{this.index}}</td>
+                    <td>{{this.name}} <span class="badge">Aprobado ✓</span></td>
+                    <td>{{this.grade}}</td>
+                </tr>
+            {{else}}
+                <tr>
+                    <td>{{this.index}}</td>
+                    <td>{{this.name}}</td>
+                    <td>{{this.grade}}</td>
+                </tr>
+            {{/if}}
+            {{/each}}
+        </tbody>
+    </table>
+
+    <p><a href="/">← Volver al inicio</a></p>
+</body>
+</html>
